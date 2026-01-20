@@ -1,0 +1,21 @@
+name: Autograding
+
+on: [push]
+
+jobs:
+  grade:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout student repo
+        uses: actions/checkout@v4
+
+      - name: Checkout teacher autograder
+        uses: actions/checkout@v4
+        with:
+          repository: YOUR_ORG/autograder
+          token: ${{ secrets.GITHUB_TOKEN }}
+          path: autograder
+
+      - name: Run grader
+        run: |
+          python autograder/grade.py
